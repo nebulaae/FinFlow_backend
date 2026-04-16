@@ -22,7 +22,10 @@ export class CardController {
 
   async getCardDetails(req: any, res: Response, next: NextFunction) {
     try {
-      const result = await cardService.getCardDetails(req.user.userId, req.params.id);
+      const result = await cardService.getCardDetails(
+        req.user.userId,
+        req.params.id
+      );
       res.status(200).json({ success: true, data: result });
     } catch (error) {
       next(error);
@@ -43,7 +46,10 @@ export class CardController {
 
   async unblockCard(req: any, res: Response, next: NextFunction) {
     try {
-      const result = await cardService.unblockCard(req.user.userId, req.params.id);
+      const result = await cardService.unblockCard(
+        req.user.userId,
+        req.params.id
+      );
       res.status(200).json({ success: true, data: result });
     } catch (error) {
       next(error);
@@ -52,7 +58,10 @@ export class CardController {
 
   async deleteCard(req: any, res: Response, next: NextFunction) {
     try {
-      const result = await cardService.deleteCard(req.user.userId, req.params.id);
+      const result = await cardService.deleteCard(
+        req.user.userId,
+        req.params.id
+      );
       res.status(200).json({ success: true, data: result });
     } catch (error) {
       next(error);
@@ -61,7 +70,10 @@ export class CardController {
 
   async setDefaultCard(req: any, res: Response, next: NextFunction) {
     try {
-      const result = await cardService.setDefaultCard(req.user.userId, req.params.id);
+      const result = await cardService.setDefaultCard(
+        req.user.userId,
+        req.params.id
+      );
       res.status(200).json({ success: true, data: result });
     } catch (error) {
       next(error);

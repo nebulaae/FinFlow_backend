@@ -15,7 +15,7 @@ export class CardService {
       Math.floor(100000000000 + Math.random() * 900000000000).toString();
     const cardNumberLast4 = cardNumber.slice(-4);
     const cvv = Math.floor(100 + Math.random() * 900).toString();
-    
+
     const expiryDate = new Date();
     expiryDate.setFullYear(expiryDate.getFullYear() + 3);
     const expiryMonth = expiryDate.getMonth() + 1;
@@ -84,7 +84,12 @@ export class CardService {
     return { message: 'Default card set successfully' };
   }
 
-  async updateCardLimit(userId: string, cardId: string, dailyLimit?: number, monthlyLimit?: number) {
+  async updateCardLimit(
+    userId: string,
+    cardId: string,
+    dailyLimit?: number,
+    monthlyLimit?: number
+  ) {
     const card = await cardRepository.findByIdAndUser(cardId, userId);
     if (!card) throw new AppError('Card not found', 404);
 

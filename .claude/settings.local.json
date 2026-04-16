@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx tsc:*)",
+      "Bash(rm -f finflow.sqlite)",
+      "Bash(timeout 8 npx ts-node src/main.ts)",
+      "Bash(timeout 10 npx ts-node src/main.ts)",
+      "Bash(timeout 12 npx ts-node src/main.ts)",
+      "Bash(npx ts-node:*)",
+      "Bash(npx jest:*)",
+      "Bash(npm install:*)",
+      "Bash(node -e ':*)",
+      "Bash(npm run:*)"
+    ]
+  }
+}

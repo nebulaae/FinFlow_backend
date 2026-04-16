@@ -15,7 +15,11 @@ router.get('/:id', cardController.getCardDetails);
 router.patch('/:id/block', cardController.blockCard);
 router.patch('/:id/unblock', cardController.unblockCard);
 router.patch('/:id/default', cardController.setDefaultCard);
-router.put('/:id/limit', validateBody(['dailyLimit', 'monthlyLimit']), cardController.updateCardLimit);
+router.put(
+  '/:id/limit',
+  validateBody(['dailyLimit', 'monthlyLimit']),
+  cardController.updateCardLimit
+);
 router.delete('/:id', cardController.deleteCard);
 
 export default router;
